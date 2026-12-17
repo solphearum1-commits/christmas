@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, My Love 🎄❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Aurora & Bokeh Background -->
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-ribbon r1"></div>
+    <div class="aurora-ribbon r2"></div>
+    <div class="aurora-ribbon r3"></div>
+    <div class="bokeh-orb b1"></div>
+    <div class="bokeh-orb b2"></div>
+    <div class="bokeh-orb b3"></div>
+    <div class="bokeh-orb b4"></div>
+    <div class="shooting-star s1"></div>
+    <div class="shooting-star s2"></div>
+  </div>
+
+  <!-- Background Snow & Stars Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Floating Moving Photos (activated on gift open) -->
+  <div id="floating-photos" class="floating-photos" aria-hidden="true"></div>
+
+  <!-- Burst Fireworks & Hearts Canvas -->
+  <canvas id="burst-canvas"></canvas>
+
+  <!-- Fairy Lights + Hanging Ornaments -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="ornaments" aria-hidden="true">
+    <div class="ornament o1"><i class="thread"></i><i class="bauble gold">✦</i></div>
+    <div class="ornament o2"><i class="thread"></i><i class="bauble red">♥</i></div>
+    <div class="ornament o3"><i class="thread"></i><i class="bauble emerald">❄</i></div>
+    <div class="ornament o4"><i class="thread"></i><i class="bauble gold">★</i></div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" src="assets/last-christmas.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Music Pill -->
+  <button id="music-toggle" class="music-pill hidden" aria-label="Toggle music">
+    <span class="eq-bars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="music-label">Last Christmas</span>
+    <span class="music-state" id="music-state-icon">⏸</span>
+  </button>
+
+  <main class="scene">
+    <!-- STAGE 1: Closed Gift Box -->
+    <section id="gift-stage" class="stage gift-stage active">
+      <div class="intro-text">
+        <p class="script-sub">A Special Surprise For You</p>
+        <h1 class="khmer-title">កាដូណូអែលពិសេសសម្រាប់អូន 🎄✨</h1>
+      </div>
+
+      <div class="gift-wrapper">
+        <div class="gift-glow"></div>
+        <div class="gift-ring"></div>
+
+        <!-- Interactive Gift Box -->
+        <button id="gift-box" class="gift-box" aria-label="Open Christmas Gift">
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-ribbon"></div>
+          </div>
+
+          <div class="gift-body">
+            <div class="ribbon-vertical"></div>
+            <div class="ribbon-horizontal"></div>
+            <div class="gift-tag">For You ❤️</div>
+          </div>
+        </button>
+
+        <div class="sparkles" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>❄</span><span>✦</span><span>♥</span><span>✨</span>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">
+        <span class="pulse-dot"></span>
+        ចុចលើកញ្ចប់កាដូដើម្បីបើក 🎁
+      </p>
+    </section>
+
+    <!-- STAGE 2: Popped-out Surprise -->
+    <section id="reveal-stage" class="stage reveal-stage" aria-hidden="true">
+      <header class="reveal-header">
+        <span class="script-heading">Merry Christmas</span>
+        <p class="subtitle-en">To the prettiest girl in my world ✨</p>
+      </header>
+
+      <div class="surprise-layout">
+        <!-- Floating Her Photo Card -->
+        <div class="photo-frame-wrap">
+          <div class="photo-aura"></div>
+          <div class="orbit-hearts" aria-hidden="true">
+            <span>💖</span><span>✨</span><span>❄</span><span>❤️</span>
+          </div>
+          <figure class="photo-card">
+            <div class="photo-inner">
+              <img
+                src="assets/girlfriend.jpg"
+                alt="My Beautiful Girlfriend"
+                class="girlfriend-photo"
+              />
+              <div class="photo-shine"></div>
+            </div>
+            <figcaption class="photo-caption">
+              <span class="caption-heart">❤️</span>
+              ស្នាមញញឹមដ៏ស្រស់ស្អាតរបស់អូន
+              <span class="caption-heart">❤️</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Romantic Christmas Card -->
+        <div class="love-card">
+          <div class="card-ornament">❄ ✦ ♥ ✦ ❄</div>
+          <h2 class="love-title">រីករាយថ្ងៃបុណ្យណូអែល អូនសម្លាញ់! 🎄</h2>
+          <p class="love-message">
+            អរគុណដែលតែងតែនៅក្បែរ និងធ្វើឲ្យគ្រប់ថ្ងៃរបស់បងពោរពេញដោយភាពកក់ក្តៅ
+            និងស្នាមញញឹម។ អូនគឺជាកាដូដ៏ល្អបំផុតដែលបងធ្លាប់មាន។
+            <br /><br />
+            សូមឲ្យណូអែលឆ្នាំនេះនាំមកនូវសេចក្តីសុខ សុភមង្គល
+            ហើយពួកយើងនឹងនៅជាមួយគ្នាបែបនេះរហូតទៅ! 💖✨
+          </p>
+          <div class="love-signature">— With all my love, Forever Yours —</div>
+
+          <div class="action-buttons">
+            <button id="love-btn" class="btn btn-primary">
+              ផ្ញើបេះដូងឲ្យអូន 💖
+            </button>
+            <button id="replay-btn" class="btn btn-ghost">
+              បើកកាដូម្តងទៀត 🎁
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
